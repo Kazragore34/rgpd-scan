@@ -159,6 +159,13 @@ export default {
 `ctx` incluye `html`, `all` (todos los archivos), `files`, `url`, `headers` y
 `fetchText`. Después se registra en `src/rules/index.js`.
 
+## Buscamos colaboradores
+
+Hay issues abiertos marcados como
+[`good first issue`](https://github.com/Kazragore34/rgpd-scan/labels/good%20first%20issue):
+reglas nuevas, tests y mejoras de documentación. Si usas la herramienta en tus
+proyectos y echas algo en falta, ese es exactamente el tipo de aportación que sirve.
+
 ## Contribuir
 
 Lee [CONTRIBUTING.md](./CONTRIBUTING.md). Las contribuciones más útiles ahora mismo
