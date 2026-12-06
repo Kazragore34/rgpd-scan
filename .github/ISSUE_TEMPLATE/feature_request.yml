@@ -1,0 +1,42 @@
+name: Nueva regla
+description: Propón una comprobación que falta
+title: "[regla] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Una regla nueva debe poder demostrarse con un fragmento de código real.
+  - type: input
+    id: problem
+    attributes:
+      label: Qué problema detecta
+      placeholder: "Fuentes cargadas desde un CDN propio del cliente"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Código que debería marcarse
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: falsepositive
+    attributes:
+      label: Casos que NO debería marcar
+      description: Ayuda a evitar falsos positivos.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Gravedad propuesta
+      options:
+        - "🔴 Rojo (incumple o expone)"
+        - "🟡 Amarillo (mejorable)"
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Referencia legal o técnica
+      placeholder: "Art. 5.3 Directiva ePrivacy / guía AEPD"

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problema de seguridad
+    url: https://github.com/Kazragore34/rgpd-scan/security/advisories/new
+    about: No abras un issue público para vulnerabilidades.
+  - name: Dudas de uso
+    url: https://github.com/Kazragore34/rgpd-scan/discussions
+    about: Preguntas que no son un fallo ni una regla nueva.

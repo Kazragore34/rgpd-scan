@@ -1,0 +1,49 @@
+name: Bug
+description: Algo no funciona como debería
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por el informe. Cuanto más concreto, más rápido se arregla.
+  - type: input
+    id: version
+    attributes:
+      label: Versión de rgpd-scan
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Versión de Node y sistema operativo
+      placeholder: "Node 20.11 · Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Comando ejecutado
+      render: shell
+      placeholder: "npx rgpd-scan https://ejemplo.com"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Qué ha pasado
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Salida completa
+      description: Pega la salida con --no-color. Oculta datos de clientes.
+      render: shell

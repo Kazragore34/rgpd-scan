@@ -14,6 +14,7 @@
     "src",
     "action.yml",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "engines": {
@@ -21,7 +22,11 @@
   },
   "scripts": {
     "test": "node --test",
-    "start": "node bin/rgpd-scan.js"
+    "start": "node bin/rgpd-scan.js",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "rgpd",
@@ -33,7 +38,9 @@
     "compliance",
     "audit",
     "cli",
-    "security-headers"
+    "security-headers",
+    "spain",
+    "europe"
   ],
   "author": "Kazragore34",
   "license": "MIT",

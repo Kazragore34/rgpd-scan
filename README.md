@@ -1,5 +1,13 @@
 # rgpd-scan
 
+[![npm version](https://img.shields.io/npm/v/rgpd-scan.svg)](https://www.npmjs.com/package/rgpd-scan)
+[![npm downloads](https://img.shields.io/npm/dm/rgpd-scan.svg)](https://www.npmjs.com/package/rgpd-scan)
+[![ci](https://github.com/Kazragore34/rgpd-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/Kazragore34/rgpd-scan/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/rgpd-scan.svg)](./LICENSE)
+[![node](https://img.shields.io/node/v/rgpd-scan.svg)](https://nodejs.org)
+
+[English version](./README.en.md)
+
 Escáner de cumplimiento web para España/UE. Detecta en un comando los fallos que más
 se repiten en webs hechas con IA: fuentes de Google, analítica cargada antes del
 consentimiento, textos legales ausentes, cabeceras de seguridad y secretos expuestos.
@@ -151,12 +159,16 @@ export default {
 `ctx` incluye `html`, `all` (todos los archivos), `files`, `url`, `headers` y
 `fetchText`. Después se registra en `src/rules/index.js`.
 
-## Tests
+## Contribuir
 
-```bash
-npm test
-```
+Lee [CONTRIBUTING.md](./CONTRIBUTING.md). Las contribuciones más útiles ahora mismo
+son reglas nuevas y casos de prueba que reproduzcan falsos positivos.
+
+## Seguridad
+
+Si encuentras una vulnerabilidad, no abras un issue público: lee
+[SECURITY.md](./SECURITY.md).
 
 ## Licencia
 
-MIT
+MIT © 2026 Kazragore34
