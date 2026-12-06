@@ -1,0 +1,35 @@
+name: rgpd-scan
+description: Escanea una web en busca de problemas de RGPD, privacidad y seguridad
+author: Kazragore34
+
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  target:
+    description: URL o carpeta a escanear
+    required: false
+    default: "."
+  fail-on-red:
+    description: Falla el job si hay hallazgos rojos
+    required: false
+    default: "true"
+  only:
+    description: Reglas concretas separadas por comas
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        args=()
+        if [ "${{ inputs.fail-on-red }}" != "true" ]; then
+          args+=(--no-fail)
+        fi
+        if [ -n "${{ inputs.only }}" ]; then
+          args+=("--only=${{ inputs.only }}")
+        fi
+        node "${{ github.action_path }}/bin/rgpd-scan.js" "${{ inputs.target }}" --no-color "${args[@]}"

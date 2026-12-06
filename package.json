@@ -1,0 +1,48 @@
+{
+  "name": "rgpd-scan",
+  "version": "0.1.0",
+  "description": "Escáner de cumplimiento web: fuentes externas, analítica antes del consentimiento, textos legales, cabeceras de seguridad y secretos expuestos.",
+  "type": "module",
+  "bin": {
+    "rgpd-scan": "bin/rgpd-scan.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/rgpd-scan.js"
+  },
+  "keywords": [
+    "rgpd",
+    "gdpr",
+    "lssi",
+    "cookies",
+    "consent",
+    "privacy",
+    "compliance",
+    "audit",
+    "cli",
+    "security-headers"
+  ],
+  "author": "Kazragore34",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kazragore34/rgpd-scan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kazragore34/rgpd-scan/issues"
+  },
+  "homepage": "https://github.com/Kazragore34/rgpd-scan#readme"
+}
