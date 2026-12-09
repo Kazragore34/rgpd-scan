@@ -29,6 +29,7 @@ npx rgpd-scan https://yourdomain.com
 | `external-assets` | Hotlinked images and third-party scripts without SRI | 🟡 |
 | `discovery` | Missing `robots.txt` and `sitemap.xml` | 🟡 |
 | `noopener` | External `target="_blank"` links without `rel="noopener noreferrer"` | 🟡 |
+| `img-alt` | `<img>` without an `alt` attribute (`alt=""` is fine for decorative images) | 🟡 |
 
 ## Install
 

@@ -7,6 +7,7 @@ import secrets from './secrets.js'
 import assets from './assets.js'
 import discovery from './discovery.js'
 import noopener from './noopener.js'
+import imgAlt from './img-alt.js'
 
 export const rules = [
   fonts,
@@ -17,5 +18,6 @@ export const rules = [
   secrets,
   assets,
   discovery,
-  noopener
+  noopener,
+  imgAlt
 ]

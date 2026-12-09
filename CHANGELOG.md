@@ -8,6 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ### Añadido
 
 - Regla `noopener`: avisa (amarillo) de enlaces externos con `target="_blank"` sin `rel="noopener noreferrer"`.
+- Regla `img-alt`: avisa (amarillo) de imágenes `<img>` sin atributo `alt`.
 
 ## [0.1.0] - 2026-12-06
 

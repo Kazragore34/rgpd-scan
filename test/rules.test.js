@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { scan } from '../src/index.js'
 import noopener from '../src/rules/noopener.js'
+import imgAlt from '../src/rules/img-alt.js'
 
 function byId(result) {
   return Object.fromEntries(result.results.map((r) => [r.id, r]))
@@ -16,6 +17,7 @@ test('detecta los problemas de una página mala', async () => {
   assert.equal(rules['legal-pages'].status, 'red')
   assert.equal(rules.secrets.status, 'red')
   assert.equal(rules.noopener.status, 'yellow')
+  assert.equal(rules['img-alt'].status, 'yellow')
   assert.ok(result.summary.red >= 4)
 })
 
@@ -28,6 +30,7 @@ test('no marca una página correcta', async () => {
   assert.equal(rules['legal-pages'].status, 'green')
   assert.equal(rules.secrets.status, 'green')
   assert.equal(rules.noopener.status, 'green')
+  assert.equal(rules['img-alt'].status, 'green')
   assert.equal(result.summary.red, 0)
 })
 
@@ -67,4 +70,28 @@ test('noopener: marca solo enlaces externos en pestaña nueva sin rel', () => {
     ['index.html:1', 'index.html:2']
   )
   assert.ok(findings.every((f) => f.severity === 'yellow'))
+})
+
+test('img-alt: marca imágenes sin alt y respeta las decorativas', () => {
+  const html = [
+    '<img src="/a.png">',
+    '<img src="/b.png" alt="   ">',
+    '<img src="/c.png" alt="Logo">',
+    "<img src='/d.png' alt=''>",
+    '<img src="/e.png" role="presentation">',
+    '<img src="/f.png" aria-hidden="true">',
+    '<img src="/g.png" data-alt="x">'
+  ].join('\n')
+  const findings = imgAlt.run({ files: [{ path: 'index.html', content: html }] })
+
+  assert.deepEqual(
+    findings.map((f) => f.evidence),
+    ['index.html:1', 'index.html:2', 'index.html:7']
+  )
+  assert.ok(findings.every((f) => f.severity === 'yellow'))
+})
+
+test('img-alt: en modo carpeta ignora archivos que no son HTML', () => {
+  const findings = imgAlt.run({ files: [{ path: 'app.js', content: 'const t = "<img src=x>"' }] })
+  assert.equal(findings.length, 0)
 })

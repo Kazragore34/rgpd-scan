@@ -31,6 +31,7 @@ npx rgpd-scan https://tudominio.com
 | `external-assets` | Imágenes hotlinkeadas y scripts externos sin SRI | 🟡 |
 | `discovery` | `robots.txt` y `sitemap.xml` ausentes | 🟡 |
 | `noopener` | Enlaces externos con `target="_blank"` sin `rel="noopener noreferrer"` | 🟡 |
+| `img-alt` | Imágenes `<img>` sin atributo `alt` (`alt=""` vale para las decorativas) | 🟡 |
 
 ## Instalación
 
