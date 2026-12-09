@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [No publicado]
 
+### Añadido
+
+- Regla `img-alt`: avisa (amarillo) de imágenes `<img>` sin atributo `alt`.
+
 ## [0.1.0] - 2026-12-06
 
 ### Añadido

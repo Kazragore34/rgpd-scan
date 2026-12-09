@@ -30,6 +30,7 @@ npx rgpd-scan https://tudominio.com
 | `secrets` | `sk_live_`, `service_role`, tokens de GitHub, claves de AWS, claves privadas | 🔴 |
 | `external-assets` | Imágenes hotlinkeadas y scripts externos sin SRI | 🟡 |
 | `discovery` | `robots.txt` y `sitemap.xml` ausentes | 🟡 |
+| `img-alt` | Imágenes `<img>` sin atributo `alt` (`alt=""` vale para las decorativas) | 🟡 |
 
 ## Instalación
 

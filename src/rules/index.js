@@ -6,6 +6,7 @@ import mixedContent from './mixed-content.js'
 import secrets from './secrets.js'
 import assets from './assets.js'
 import discovery from './discovery.js'
+import imgAlt from './img-alt.js'
 
 export const rules = [
   fonts,
@@ -15,5 +16,6 @@ export const rules = [
   mixedContent,
   secrets,
   assets,
-  discovery
+  discovery,
+  imgAlt
 ]
