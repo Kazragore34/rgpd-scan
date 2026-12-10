@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 - Regla `noopener`: avisa (amarillo) de enlaces externos con `target="_blank"` sin `rel="noopener noreferrer"`.
 - Regla `img-alt`: avisa (amarillo) de imágenes `<img>` sin atributo `alt`.
+- Regla `third-party-iframes`: avisa de iframes de YouTube, Vimeo, Google Maps o Calendly cargados sin bloqueo previo al consentimiento (rojo; `youtube-nocookie.com`, amarillo).
 
 ## [0.1.0] - 2026-12-06
 

@@ -8,6 +8,7 @@ import assets from './assets.js'
 import discovery from './discovery.js'
 import noopener from './noopener.js'
 import imgAlt from './img-alt.js'
+import thirdPartyIframes from './third-party-iframes.js'
 
 export const rules = [
   fonts,
@@ -19,5 +20,6 @@ export const rules = [
   assets,
   discovery,
   noopener,
-  imgAlt
+  imgAlt,
+  thirdPartyIframes
 ]

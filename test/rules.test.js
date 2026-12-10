@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { scan } from '../src/index.js'
 import noopener from '../src/rules/noopener.js'
 import imgAlt from '../src/rules/img-alt.js'
+import thirdPartyIframes from '../src/rules/third-party-iframes.js'
 
 function byId(result) {
   return Object.fromEntries(result.results.map((r) => [r.id, r]))
@@ -18,6 +19,7 @@ test('detecta los problemas de una página mala', async () => {
   assert.equal(rules.secrets.status, 'red')
   assert.equal(rules.noopener.status, 'yellow')
   assert.equal(rules['img-alt'].status, 'yellow')
+  assert.equal(rules['third-party-iframes'].status, 'red')
   assert.ok(result.summary.red >= 4)
 })
 
@@ -31,6 +33,7 @@ test('no marca una página correcta', async () => {
   assert.equal(rules.secrets.status, 'green')
   assert.equal(rules.noopener.status, 'green')
   assert.equal(rules['img-alt'].status, 'green')
+  assert.equal(rules['third-party-iframes'].status, 'green')
   assert.equal(result.summary.red, 0)
 })
 
@@ -94,4 +97,22 @@ test('img-alt: marca imágenes sin alt y respeta las decorativas', () => {
 test('img-alt: en modo carpeta ignora archivos que no son HTML', () => {
   const findings = imgAlt.run({ files: [{ path: 'app.js', content: 'const t = "<img src=x>"' }] })
   assert.equal(findings.length, 0)
+})
+
+test('iframes: marca proveedores conocidos sin bloqueo y distingue youtube-nocookie', () => {
+  const html = [
+    '<iframe src="https://www.youtube.com/embed/abc"></iframe>',
+    '<iframe src="https://www.youtube-nocookie.com/embed/abc"></iframe>',
+    '<iframe src="https://player.vimeo.com/video/1"></iframe>',
+    '<iframe src="https://www.google.com/maps/embed"></iframe>',
+    '<iframe src="https://calendly.com/acme/30min"></iframe>',
+    '<iframe data-cookie-category="marketing" src="https://www.youtube.com/embed/abc"></iframe>',
+    '<iframe src="/mapa-local.html"></iframe>'
+  ].join('\n')
+  const findings = thirdPartyIframes.run({ files: [{ path: 'index.html', content: html }] })
+
+  assert.deepEqual(
+    findings.map((f) => `${f.evidence.split(' ')[0]}:${f.severity}`),
+    ['index.html:1:red', 'index.html:2:yellow', 'index.html:3:red', 'index.html:4:red', 'index.html:5:red']
+  )
 })

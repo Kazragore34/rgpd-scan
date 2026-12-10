@@ -30,6 +30,7 @@ npx rgpd-scan https://yourdomain.com
 | `discovery` | Missing `robots.txt` and `sitemap.xml` | 🟡 |
 | `noopener` | External `target="_blank"` links without `rel="noopener noreferrer"` | 🟡 |
 | `img-alt` | `<img>` without an `alt` attribute (`alt=""` is fine for decorative images) | 🟡 |
+| `third-party-iframes` | YouTube/Vimeo/Maps/Calendly iframes loaded without prior consent gating (`youtube-nocookie` = yellow) | 🔴 / 🟡 |
 
 ## Install
 
