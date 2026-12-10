@@ -28,6 +28,7 @@ npx rgpd-scan https://yourdomain.com
 | `secrets` | `sk_live_`, `service_role`, GitHub tokens, AWS keys, private keys | 🔴 |
 | `external-assets` | Hotlinked images and third-party scripts without SRI | 🟡 |
 | `discovery` | Missing `robots.txt` and `sitemap.xml` | 🟡 |
+| `noopener` | External `target="_blank"` links without `rel="noopener noreferrer"` | 🟡 |
 
 ## Install
 
